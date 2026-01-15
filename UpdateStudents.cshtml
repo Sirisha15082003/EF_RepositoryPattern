@@ -1,0 +1,40 @@
+﻿@model EF_Repository_Pattern.Models.Students
+
+@{
+    ViewBag.Title = "Update Student";
+}
+
+<h2>Update Student</h2>
+
+@using (Html.BeginForm("UpdateStudents", "Student", FormMethod.Post))
+{
+    @Html.HiddenFor(model => model.studentID)
+
+    <div>
+        @Html.LabelFor(model => model.Name)
+        @Html.TextBoxFor(model => model.Name, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.Name)
+    </div>
+
+    <div>
+        @Html.LabelFor(model => model.Age)
+        @Html.TextBoxFor(model => model.Age, new { @class = "form-control", type = "number" })
+        @Html.ValidationMessageFor(model => model.Age)
+    </div>
+
+    <div>
+        @Html.LabelFor(model => model.Email)
+        @Html.TextBoxFor(model => model.Email, new { @class = "form-control", type = "email" })
+        @Html.ValidationMessageFor(model => model.Email)
+    </div>
+
+    <button type="submit">Update</button>
+    <button type="button" onclick="location.href='@Url.Action("GetAllStudents", "Student")'">Back</button>
+}
+
+@if (TempData["msg"] != null)
+{
+    <div class="alert alert-info">
+        @TempData["msg"]
+    </div>
+}
